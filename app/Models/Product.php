@@ -15,7 +15,7 @@ class Product extends Model
     {
         return
         [
-            'stock' => 'integer',
+            'stock' => 'decimal:3',
             'price' => 'decimal:2',
             'active' => 'boolean',
         ];
