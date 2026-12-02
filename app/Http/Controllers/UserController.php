@@ -18,6 +18,7 @@ class UserController extends Controller
             "name"=> 'required|string|min:3|max:100',
             'email' => 'required|email|max:100',
             'password' => 'required|max:100|min:6',
+            'role' => 'required|string|in:cashier,manager,stock_clerk',
         ]);
 
         $validate['password'] = Hash::make($validate['password']);
