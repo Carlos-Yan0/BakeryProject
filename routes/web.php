@@ -1,10 +1,11 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 #temp route to obtain the csrf token
 if(app()->islocal()){
@@ -74,3 +75,16 @@ Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])
 Route::put('/categories/{id}', [CategoryController::class, 'update'])
 ->middleware('auth')
 ->name('categories.update');
+
+//order Routes
+Route::view('/pos', 'orders.pos')
+->middleware('auth')
+->name('pos.index');
+
+Route::get('/orders', [OrderController::class, 'index'])
+->middleware('auth')
+->name('orders.index');
+
+Route::post('/pos', [OrderController::class, 'store'])
+->middleware('auth')
+->name('pos.store');
