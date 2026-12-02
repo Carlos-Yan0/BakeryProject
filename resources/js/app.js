@@ -1,3 +1,5 @@
+import './pos.js';
+
 const productFormStateKey = 'bakery-product-form-state';
 
 const productDialog = document.querySelector('#product-dialog');
