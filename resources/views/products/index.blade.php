@@ -63,10 +63,14 @@
             <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de produtos; deslize horizontalmente em telas pequenas">
                 <table class="w-full min-w-[850px] border-collapse text-left">
                     <thead class="bg-[#faf6ef] text-[11px] font-bold uppercase tracking-[.12em] text-[#897765]"><tr><th scope="col" class="px-7 py-3.5">Produto</th><th scope="col" class="px-4 py-3.5">Categoria</th><th scope="col" class="px-4 py-3.5">Estoque</th><th scope="col" class="px-4 py-3.5">Preço</th><th scope="col" class="px-4 py-3.5">Situação</th><th scope="col" class="px-7 py-3.5 text-right">Ações</th></tr></thead>
-                    <tbody class="divide-y divide-[#f0e8de]">
+                    <tbody class="divide-y divide-[#f0e8de]" data-pos-catalog>
                         @forelse ($products as $product)
                             @php($productCategory = $categoryById->get($product->category_id))
-                            <tr class="product-row transition-colors hover:bg-[#fcf9f4]" data-product-row data-search="{{ mb_strtolower($product->product_code . ' ' . $product->name, 'UTF-8') }}" data-active="{{ $product->active ? '1' : '0' }}">
+                            <tr class="product-row transition-colors hover:bg-[#fcf9f4]"
+                                data-product-row data-search="{{ mb_strtolower($product->product_code . ' ' . $product->name, 'UTF-8') }}" data-active="{{ $product->active ? '1' : '0' }}"
+                                data-pos-catalog-item data-product-id="{{ $product->id }}" data-product-name="{{ $product->name }}"
+                                data-product-price="{{ number_format((float) $product->price, 2, '.', '') }}"
+                                data-product-stock="{{ number_format((float) $product->stock, 3, '.', '') }}">
                                 <td class="px-7 py-4"><div class="flex min-w-56 items-center gap-3"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f3e7d6] text-[#8a603e]" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="size-5"><path d="M4 10.5c0-4.1 3.3-7.5 7.5-7.5S19 6.4 19 10.5v5.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 15.8v-5.3Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 8.5c-.7 1-.9 2-.8 3m4-4.7c-.5 1.1-.6 2.2-.5 3.3m4-2.8c-.4.9-.6 1.9-.5 2.9" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="min-w-0"><span class="block max-w-64 truncate text-sm font-semibold text-[#443326]">{{ $product->name }}</span><span class="mt-1 block font-mono text-xs text-[#94816d]">{{ $product->product_code }}</span></span></div></td>
                                 <td class="px-4 py-4 text-sm text-[#715f4d]">{{ data_get($productCategory, 'category_name', '—') }}</td>
                                 <td class="px-4 py-4 text-sm font-medium tabular-nums text-[#574536]">{{ $product->stock }}</td>

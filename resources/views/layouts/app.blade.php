@@ -28,6 +28,8 @@
             <nav class="app-sidebar__nav" aria-label="Navegação principal">
                 @auth
                     <a class="app-sidebar__link {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
+                    <a class="app-sidebar__link {{ request()->routeIs('pos.index') ? 'is-active' : '' }}" href="{{ route('pos.index') }}" @if (request()->routeIs('pos.index')) aria-current="page" @endif>PDV</a>
+                    <a class="app-sidebar__link {{ request()->routeIs('orders.index') ? 'is-active' : '' }}" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>Histórico de vendas</a>
                     <div class="app-sidebar__catalog">
                         <p>Catálogo</p>
                         <div class="catalog-switch" role="group" aria-label="Alternar entre produtos e categorias">
@@ -71,6 +73,8 @@
                 <nav class="mobile-sidebar__nav" aria-label="Navegação principal">
                     @auth
                         <a class="mobile-sidebar__link {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
+                        <a class="mobile-sidebar__link {{ request()->routeIs('pos.index') ? 'is-active' : '' }}" href="{{ route('pos.index') }}" @if (request()->routeIs('pos.index')) aria-current="page" @endif>PDV</a>
+                        <a class="mobile-sidebar__link {{ request()->routeIs('orders.index') ? 'is-active' : '' }}" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>Histórico de vendas</a>
                         <div class="mobile-sidebar__catalog">
                             <p>Catálogo</p>
                             <div class="catalog-switch catalog-switch--mobile" role="group" aria-label="Alternar entre produtos e categorias">
@@ -100,6 +104,8 @@
                             Sua conta foi criada. Entre para continuar.
                         @elseif (session('success') === 'Login successfully')
                             Login realizado com sucesso. Que bom ter você por aqui.
+                        @elseif (request()->routeIs('pos.index') && session('success') === 'order created successfully')
+                            Venda registrada com sucesso.
                         @else
                             {{ session('success') }}
                         @endif
