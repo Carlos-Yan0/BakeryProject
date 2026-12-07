@@ -86,8 +86,6 @@
                         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>
                     </button>
                 </form>
-
-                <p class="auth-switch">Ainda não tem conta? <a href="{{ route('register') }}">Cadastre-se</a></p>
             </div>
         </div>
     </section>

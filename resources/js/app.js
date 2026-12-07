@@ -1,4 +1,5 @@
 import './pos.js';
+import './users.js';
 
 const productFormStateKey = 'bakery-product-form-state';
 

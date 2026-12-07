@@ -108,7 +108,9 @@ class OrderController extends Controller
     private function decreaseStock(array $items): void
     {
         foreach($items as $item){
-                $product = Product::findOrFail($item['product_id']);
+                $product = Product::query()
+                ->lockForUpdate()
+                ->findOrFail($item['product_id']);
                 $quantity = (string) $item['product_quantity'];
 
                 if(!$product->active || bccomp($product->stock, $quantity, 3) < 0){

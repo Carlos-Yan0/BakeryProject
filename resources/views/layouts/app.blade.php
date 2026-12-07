@@ -28,18 +28,24 @@
             <nav class="app-sidebar__nav" aria-label="Navegação principal">
                 @auth
                     <a class="app-sidebar__link {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
-                    <a class="app-sidebar__link {{ request()->routeIs('pos.index') ? 'is-active' : '' }}" href="{{ route('pos.index') }}" @if (request()->routeIs('pos.index')) aria-current="page" @endif>PDV</a>
-                    <a class="app-sidebar__link {{ request()->routeIs('orders.index') ? 'is-active' : '' }}" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>Histórico de vendas</a>
-                    <div class="app-sidebar__catalog">
-                        <p>Catálogo</p>
-                        <div class="catalog-switch" role="group" aria-label="Alternar entre produtos e categorias">
-                            <a class="catalog-switch__link {{ request()->routeIs('products.index') ? 'is-active' : '' }}" href="{{ route('products.index') }}" @if (request()->routeIs('products.index')) aria-current="page" @endif>Produtos</a>
-                            <a class="catalog-switch__link {{ request()->routeIs('categories.index') ? 'is-active' : '' }}" href="{{ route('categories.index') }}" @if (request()->routeIs('categories.index')) aria-current="page" @endif>Categorias</a>
+                    @can('isCashier')
+                        <a class="app-sidebar__link {{ request()->routeIs('pos.index') ? 'is-active' : '' }}" href="{{ route('pos.index') }}" @if (request()->routeIs('pos.index')) aria-current="page" @endif>PDV</a>
+                        <a class="app-sidebar__link {{ request()->routeIs('orders.index') ? 'is-active' : '' }}" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>Histórico de vendas</a>
+                    @endcan
+                    @can('isManager')
+                        <a class="app-sidebar__link {{ request()->routeIs('users', 'register') ? 'is-active' : '' }}" href="{{ route('users') }}" @if (request()->routeIs('users')) aria-current="page" @endif>Usuários</a>
+                    @endcan
+                    @can('isStock_clerk')
+                        <div class="app-sidebar__catalog">
+                            <p>Catálogo</p>
+                            <div class="catalog-switch" role="group" aria-label="Alternar entre produtos e categorias">
+                                <a class="catalog-switch__link {{ request()->routeIs('products.index') ? 'is-active' : '' }}" href="{{ route('products.index') }}" @if (request()->routeIs('products.index')) aria-current="page" @endif>Produtos</a>
+                                <a class="catalog-switch__link {{ request()->routeIs('categories.index') ? 'is-active' : '' }}" href="{{ route('categories.index') }}" @if (request()->routeIs('categories.index')) aria-current="page" @endif>Categorias</a>
+                            </div>
                         </div>
-                    </div>
+                    @endcan
                 @else
                     <a class="app-sidebar__link {{ request()->routeIs('login') ? 'is-active' : '' }}" href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif>Entrar</a>
-                    <a class="app-sidebar__link {{ request()->routeIs('register') ? 'is-active' : '' }}" href="{{ route('register') }}" @if (request()->routeIs('register')) aria-current="page" @endif>Criar conta</a>
                 @endauth
             </nav>
 
@@ -73,15 +79,22 @@
                 <nav class="mobile-sidebar__nav" aria-label="Navegação principal">
                     @auth
                         <a class="mobile-sidebar__link {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
-                        <a class="mobile-sidebar__link {{ request()->routeIs('pos.index') ? 'is-active' : '' }}" href="{{ route('pos.index') }}" @if (request()->routeIs('pos.index')) aria-current="page" @endif>PDV</a>
-                        <a class="mobile-sidebar__link {{ request()->routeIs('orders.index') ? 'is-active' : '' }}" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>Histórico de vendas</a>
-                        <div class="mobile-sidebar__catalog">
-                            <p>Catálogo</p>
-                            <div class="catalog-switch catalog-switch--mobile" role="group" aria-label="Alternar entre produtos e categorias">
-                                <a class="catalog-switch__link {{ request()->routeIs('products.index') ? 'is-active' : '' }}" href="{{ route('products.index') }}" @if (request()->routeIs('products.index')) aria-current="page" @endif>Produtos</a>
-                                <a class="catalog-switch__link {{ request()->routeIs('categories.index') ? 'is-active' : '' }}" href="{{ route('categories.index') }}" @if (request()->routeIs('categories.index')) aria-current="page" @endif>Categorias</a>
+                        @can('isCashier')
+                            <a class="mobile-sidebar__link {{ request()->routeIs('pos.index') ? 'is-active' : '' }}" href="{{ route('pos.index') }}" @if (request()->routeIs('pos.index')) aria-current="page" @endif>PDV</a>
+                            <a class="mobile-sidebar__link {{ request()->routeIs('orders.index') ? 'is-active' : '' }}" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>Histórico de vendas</a>
+                        @endcan
+                        @can('isManager')
+                            <a class="mobile-sidebar__link {{ request()->routeIs('users', 'register') ? 'is-active' : '' }}" href="{{ route('users') }}" @if (request()->routeIs('users')) aria-current="page" @endif>Usuários</a>
+                        @endcan
+                        @can('isStock_clerk')
+                            <div class="mobile-sidebar__catalog">
+                                <p>Catálogo</p>
+                                <div class="catalog-switch catalog-switch--mobile" role="group" aria-label="Alternar entre produtos e categorias">
+                                    <a class="catalog-switch__link {{ request()->routeIs('products.index') ? 'is-active' : '' }}" href="{{ route('products.index') }}" @if (request()->routeIs('products.index')) aria-current="page" @endif>Produtos</a>
+                                    <a class="catalog-switch__link {{ request()->routeIs('categories.index') ? 'is-active' : '' }}" href="{{ route('categories.index') }}" @if (request()->routeIs('categories.index')) aria-current="page" @endif>Categorias</a>
+                                </div>
                             </div>
-                        </div>
+                        @endcan
                         <p class="mobile-sidebar__greeting">Olá, {{ auth()->user()->name }}</p>
                         <form action="{{ route('logout') }}" method="POST" class="mobile-sidebar__logout">
                             @csrf
@@ -89,7 +102,6 @@
                         </form>
                     @else
                         <a class="mobile-sidebar__link {{ request()->routeIs('login') ? 'is-active' : '' }}" href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif>Entrar</a>
-                        <a class="mobile-sidebar__link {{ request()->routeIs('register') ? 'is-active' : '' }}" href="{{ route('register') }}" @if (request()->routeIs('register')) aria-current="page" @endif>Criar conta</a>
                     @endauth
                 </nav>
             </div>
@@ -101,7 +113,13 @@
                     <span class="flash-message__icon" aria-hidden="true">✓</span>
                     <p>
                         @if (session('success') === 'User created succesfully')
-                            Sua conta foi criada. Entre para continuar.
+                            Usuário criado com sucesso.
+                        @elseif (request()->routeIs('users') && session('success') === 'user updated successfully')
+                            Usuário atualizado com sucesso.
+                        @elseif (request()->routeIs('users') && session('success') === 'user activated successfully')
+                            Usuário ativado com sucesso.
+                        @elseif (request()->routeIs('users') && session('success') === 'user inactivated successfully')
+                            Usuário desativado com sucesso.
                         @elseif (session('success') === 'Login successfully')
                             Login realizado com sucesso. Que bom ter você por aqui.
                         @elseif (request()->routeIs('pos.index') && session('success') === 'order created successfully')
