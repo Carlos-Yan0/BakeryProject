@@ -1,135 +1,58 @@
-# BakeryProject
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-[English](#english) · [Português](#português) · [Español](#español)
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## English
+## About Laravel
 
-BakeryProject is a Laravel web application for managing a bakery's product catalog, recording sales at the point of sale, and managing staff accounts. I built it as a learning project.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-### Features
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-- **Point of sale.** Build a cart, check available stock, record a sale, and review past orders.
-- **Product catalog.** Create, edit, and remove products and categories. Products have a price, stock level, and active status.
-- **User management.** Managers can create and edit accounts, assign roles, and activate or deactivate users.
-- **Role-based access.** Managers can access all areas. Cashiers can use the point of sale and view orders. Stock clerks can manage products and categories.
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-### What I learned
+## Learning Laravel
 
-I built this project to practice organizing a Laravel application with routes, controllers, and Blade views. I used Eloquent to model relationships between products, categories, orders, and order items. I also implemented session-based authentication and used Laravel Gates to control access by role.
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-### Tech stack
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-Laravel 13, PHP 8.3+, Eloquent, Blade, JavaScript, Tailwind CSS 4, Vite 8, and SQLite for local development.
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-### Run locally
+## Agentic Development
 
-Install PHP 8.3 or later with the BCMath and PDO SQLite extensions. You'll also need Composer, Node.js 22.12 or later, and npm.
-
-For a fresh installation, run the commands below.
-
-```bash
-git clone https://github.com/Carlos-Yan0/BakeryProject.git
-cd BakeryProject
-composer install
-php -r "file_exists('.env') || copy('.env.example', '.env');"
-php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-php artisan key:generate
-php artisan migrate
-php artisan db:seed --class=ManagerSeeder
-php artisan db:seed --class=CatalogSeeder
-npm ci
-npm run build
-php artisan serve
-```
-
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Sign in with the local demo manager account using email `admin@test.com` and password `123456`. The catalog seeder adds 500 sample products across five categories.
-
-SQLite works for exploring the app locally. To test concurrent sales with row-level stock locks, use a database that supports `SELECT ... FOR UPDATE`, such as MySQL or PostgreSQL.
-
-## Português
-
-O BakeryProject é uma aplicação web em Laravel para gerenciar o catálogo de uma padaria, registrar vendas no ponto de venda (PDV) e administrar contas da equipe. Desenvolvi o projeto para aprender na prática.
-
-### Funcionalidades
-
-- **Ponto de venda.** Monte um carrinho, consulte o estoque disponível, registre a venda e veja o histórico de pedidos.
-- **Catálogo de produtos.** Cadastre, edite e exclua produtos e categorias. Cada produto tem preço, estoque e status de ativação.
-- **Gestão de usuários.** Gerentes podem criar e editar contas, atribuir perfis e ativar ou inativar usuários.
-- **Permissões por perfil.** Gerentes têm acesso a todas as áreas. Operadores de caixa acessam o PDV e os pedidos. Estoquistas gerenciam produtos e categorias.
-
-### O que aprendi
-
-Desenvolvi este projeto para praticar a organização de uma aplicação Laravel com rotas, controladores e views Blade. Usei o Eloquent para modelar as relações entre produtos, categorias, pedidos e itens de pedido. Também implementei autenticação por sessão e usei os Gates do Laravel para controlar o acesso por perfil.
-
-### Tecnologias
-
-Laravel 13, PHP 8.3+, Eloquent, Blade, JavaScript, Tailwind CSS 4, Vite 8 e SQLite para desenvolvimento local.
-
-### Como rodar localmente
-
-Instale o PHP 8.3 ou superior com as extensões BCMath e PDO SQLite. Você também vai precisar do Composer, do Node.js 22.12 ou superior e do npm.
-
-Para uma instalação nova, execute os comandos abaixo.
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
-git clone https://github.com/Carlos-Yan0/BakeryProject.git
-cd BakeryProject
-composer install
-php -r "file_exists('.env') || copy('.env.example', '.env');"
-php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-php artisan key:generate
-php artisan migrate
-php artisan db:seed --class=ManagerSeeder
-php artisan db:seed --class=CatalogSeeder
-npm ci
-npm run build
-php artisan serve
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-Acesse [http://127.0.0.1:8000](http://127.0.0.1:8000). Entre com a conta local de gerente criada para demonstração, usando o e-mail `admin@test.com` e a senha `123456`. O seeder do catálogo adiciona 500 produtos fictícios distribuídos em cinco categorias.
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-O SQLite serve para explorar a aplicação localmente. Para testar vendas simultâneas com bloqueio das linhas de estoque, use um banco compatível com `SELECT ... FOR UPDATE`, como MySQL ou PostgreSQL.
+## Contributing
 
-## Español
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-BakeryProject es una aplicación web en Laravel para gestionar el catálogo de una panadería, registrar ventas en el punto de venta (TPV) y administrar las cuentas del personal. Desarrollé el proyecto para aprender con la práctica.
+## Code of Conduct
 
-### Funcionalidades
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-- **Punto de venta.** Añade artículos al carrito, consulta las existencias, registra la venta y revisa el historial de pedidos.
-- **Catálogo de productos.** Crea, edita y elimina productos y categorías. Cada producto tiene un precio, un nivel de existencias y un estado de activación.
-- **Gestión de usuarios.** Los gerentes pueden crear y editar cuentas, asignar roles y activar o desactivar usuarios.
-- **Permisos por rol.** Los gerentes tienen acceso a todas las áreas. Los cajeros pueden usar el punto de venta y consultar los pedidos. El personal de almacén puede gestionar productos y categorías.
+## Security Vulnerabilities
 
-### Lo que aprendí
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-Desarrollé este proyecto para practicar cómo organizar una aplicación Laravel con rutas, controladores y vistas Blade. Usé Eloquent para modelar las relaciones entre productos, categorías, pedidos y artículos de cada pedido. También implementé la autenticación mediante sesiones y usé los Gates de Laravel para controlar el acceso por rol.
+## License
 
-### Tecnologías
-
-Laravel 13, PHP 8.3+, Eloquent, Blade, JavaScript, Tailwind CSS 4, Vite 8 y SQLite para el desarrollo local.
-
-### Cómo ejecutar el proyecto en local
-
-Instala PHP 8.3 o una versión posterior con las extensiones BCMath y PDO SQLite. También necesitarás Composer, Node.js 22.12 o una versión posterior y npm.
-
-Para una instalación nueva, ejecuta los siguientes comandos.
-
-```bash
-git clone https://github.com/Carlos-Yan0/BakeryProject.git
-cd BakeryProject
-composer install
-php -r "file_exists('.env') || copy('.env.example', '.env');"
-php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-php artisan key:generate
-php artisan migrate
-php artisan db:seed --class=ManagerSeeder
-php artisan db:seed --class=CatalogSeeder
-npm ci
-npm run build
-php artisan serve
-```
-
-Abre [http://127.0.0.1:8000](http://127.0.0.1:8000). Inicia sesión en la cuenta local de gerente de demostración con el correo `admin@test.com` y la contraseña `123456`. El seeder del catálogo añade 500 productos ficticios repartidos en cinco categorías.
-
-SQLite permite explorar la aplicación en local. Para probar ventas simultáneas con bloqueo de filas de inventario, usa una base de datos compatible con `SELECT ... FOR UPDATE`, como MySQL o PostgreSQL.
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
