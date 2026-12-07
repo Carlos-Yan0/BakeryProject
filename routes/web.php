@@ -24,10 +24,9 @@ Route::post('/', [UserController::class, 'authenticate'])
 ->name('user.authenticate');
 
 #register
-Route::view('/register', 'register')->name('register');
-
-Route::post('/register', [UserController::class, 'store'])
-->name('user.store');
+Route::view('/register', 'register')
+->middleware(['auth', 'can:isManager'])
+->name('register');
 
 #logout
 Route::post('/logout', [UserController::class, 'logout'])
@@ -42,49 +41,66 @@ Route::view('/home', 'home')
 
 //Product Routes
 Route::get('/products', [ProductController::class, 'index'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('products.index');
 
 Route::post('/products', [ProductController::class, 'store'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('products.store');
 
 Route::delete('/products/{id}', [ProductController::class, 'destroy'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('products.delete');
 
 
 Route::put('/products/{id}', [ProductController::class, 'update'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('products.update');
 
 //Category Routes
 
 Route::get('/categories', [CategoryController::class, 'index'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('categories.index');
 
 Route::post('/categories', [CategoryController::class, 'store'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('categories.store');
 
 Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('categories.delete');
 
 Route::put('/categories/{id}', [CategoryController::class, 'update'])
-->middleware('auth')
+->middleware(['auth', 'can:isStock_clerk'])
 ->name('categories.update');
 
 //order Routes
 Route::view('/pos', 'orders.pos')
-->middleware('auth')
+->middleware(['auth', 'can:isCashier'])
 ->name('pos.index');
 
 Route::get('/orders', [OrderController::class, 'index'])
-->middleware('auth')
+->middleware(['auth', 'can:isCashier'])
 ->name('orders.index');
 
 Route::post('/pos', [OrderController::class, 'store'])
-->middleware('auth')
+->middleware(['auth', 'can:isCashier'])
 ->name('pos.store');
+
+//user Routes
+Route::get('/users', [UserController::class, 'index'])
+->middleware(['auth', 'can:isManager'])
+->name('users');
+
+Route::post('/users/create', [UserController::class, 'store'])
+->middleware(['auth', 'can:isManager'])
+->name('user.store');
+
+Route::put('/users/{id}', [UserController::class, 'update'])
+->middleware(['auth', 'can:isManager'])
+->name('user.update');
+
+Route::post('/users/{id}', [UserController::class, 'state'])
+->middleware(['auth', 'can:isManager'])
+->name('user.state');
