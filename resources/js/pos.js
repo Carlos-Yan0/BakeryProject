@@ -162,6 +162,7 @@ if (posForm) {
 
     async function loadCatalog() {
         catalog = null;
+        search.disabled = false;
         retryButton.hidden = true;
         results.replaceChildren();
         results.setAttribute('aria-busy', 'true');
@@ -170,6 +171,11 @@ if (posForm) {
 
         try {
             const response = await fetch(posForm.dataset.posCatalogUrl, { cache: 'no-store', credentials: 'same-origin' });
+            if (response.status === 403) {
+                search.disabled = true;
+                catalogStatus.textContent = 'Seu perfil não tem acesso ao catálogo de produtos necessário para finalizar a venda.';
+                return;
+            }
             if (!response.ok) throw new Error('Catalog request failed');
 
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -218,7 +224,9 @@ if (posForm) {
 
     retryButton.addEventListener('click', async () => {
         await loadCatalog();
-        if (document.activeElement === document.body) (catalog ? search : retryButton).focus();
+        if (document.activeElement !== document.body) return;
+        const target = search.disabled ? catalogStatus : search;
+        (retryButton.hidden ? target : retryButton).focus();
     });
 
     search.addEventListener('input', renderResults);
@@ -274,7 +282,7 @@ if (posForm) {
         row.remove();
         renderResults();
         refreshCart();
-        (nextQuantity ?? search).focus();
+        (nextQuantity ?? (search.disabled ? catalogStatus : search)).focus();
         cartStatus.textContent = name + ' removido do carrinho.';
     });
 

@@ -3,6 +3,14 @@
 @section('title', 'Início | Padaria')
 
 @section('content')
+    @session('warning')
+        <div class="mx-auto mb-5 w-full max-w-6xl px-6 sm:px-10">
+            <p class="rounded-2xl border border-[#ead1c5] bg-[#fcf2ed] px-5 py-4 text-sm font-semibold text-[#864c36]" role="alert">
+                {{ $value }}
+            </p>
+        </div>
+    @endsession
+
     <section class="home-hero mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-2 lg:gap-12">
         <div class="home-hero__copy">
             <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span> SEU ESPAÇO</p>

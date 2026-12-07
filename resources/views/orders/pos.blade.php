@@ -43,7 +43,7 @@
                     </div>
 
                     <div class="px-5 py-3 sm:px-7">
-                        <p class="text-sm text-[#786858]" role="status" data-pos-catalog-status></p>
+                        <p class="text-sm text-[#786858]" role="status" tabindex="-1" data-pos-catalog-status></p>
                         <button class="button button--outline button--small mt-3" type="button" data-pos-catalog-retry hidden>Recarregar produtos</button>
                         <noscript><p class="text-sm text-[#786858]">Ative o JavaScript para buscar produtos e finalizar a venda.</p></noscript>
                     </div>
